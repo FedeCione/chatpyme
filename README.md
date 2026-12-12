@@ -6,7 +6,7 @@
 [![Groq](https://img.shields.io/badge/groq-gpt--oss%20120B-f55036)](https://groq.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-brightgreen.svg)](./LICENSE)
 
-Public demo of an AI chatbot designed for LATAM SMBs. The bot acts as the virtual receptionist for a fictional clinic — it answers questions, books appointments, and hands off to a human when needed.
+Public demo of an AI chatbot designed for LATAM SMBs. The bot acts as the virtual receptionist for a fictional clinic — it answers questions, walks through booking an appointment, and hands off to a human when needed.
 
 **Stack**: Next.js 16 · Groq (GPT-OSS 120B, with fallback models) · Zod v4 · Tailwind CSS v4 · Vercel Analytics
 

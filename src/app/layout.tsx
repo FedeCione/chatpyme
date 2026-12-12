@@ -11,11 +11,11 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: 'ChatPyME — demo de chatbot WhatsApp con IA',
   description:
-    'Demo publica de un chatbot con IA para PyMEs: reserva de turnos, derivacion a humano y respuestas en tono argentino. Construido en un fin de semana por Federico Cione.',
+    'Demo pública de un chatbot con IA para PyMEs: responde consultas, muestra la reserva de un turno y deriva a una persona. Construido en un fin de semana por Federico Cione.',
   openGraph: {
     title: 'ChatPyME — demo de chatbot WhatsApp con IA',
     description:
-      'Chatbot demo para una clinica: agenda turnos, deriva a humano, responde en rioplatense.',
+      'Chatbot demo para una clínica: responde consultas, muestra la reserva de un turno y deriva a una persona.',
     type: 'website',
     images: [
       {

@@ -3,6 +3,7 @@ import { z } from 'zod/v4';
 import Groq from 'groq-sdk';
 import { buildMessages } from '@/lib/clinicPrompt';
 import { parseAssistantResponse } from '@/lib/intents';
+import { completeJson } from '@/lib/llm';
 
 const messageSchema = z.object({
   role: z.enum(['user', 'assistant']),
@@ -83,24 +84,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ reply: DEMO_REPLY, intent: null });
   }
 
-  try {
-    const groq = new Groq({ apiKey });
-    const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
-      temperature: 0.3,
-      max_tokens: 400,
-      response_format: { type: 'json_object' },
-      messages: buildMessages(parsed.data.messages),
-    });
-
-    const content = completion.choices[0]?.message?.content;
-    const result = content ? parseAssistantResponse(content) : null;
-    if (!result) {
-      return NextResponse.json({ error: 'chat_unavailable' }, { status: 503 });
-    }
-
-    return NextResponse.json({ reply: result.text, intent: result.intent ?? null });
-  } catch {
+  // The model chain is the retry strategy, so the SDK fails fast.
+  const groq = new Groq({ apiKey, maxRetries: 0, timeout: 20_000 });
+  const result = await completeJson({
+    create: (body) => groq.chat.completions.create(body),
+    messages: buildMessages(parsed.data.messages),
+    temperature: 0.3,
+    parse: parseAssistantResponse,
+  });
+  if (!result) {
     return NextResponse.json({ error: 'chat_unavailable' }, { status: 503 });
   }
+
+  return NextResponse.json({ reply: result.text, intent: result.intent ?? null });
 }
